@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>外卖首页 750 基线预览</title>
+    <style>
+      /* ── 字体 ── */
+      @font-face {
+        font-family: "MeituanType";
+        src: url("./assets/home/fonts/meituantype-Regular.TTF") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "MeituanType";
+        src: url("./assets/home/fonts/meituantype-Bold.TTF") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "MTNewDigitalDisplay";
+        src: url("./assets/home/fonts/MTNewDigitalDisplay-Bold.otf") format("opentype");
+        font-weight: 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "MTNewDigitalDisplay";
+        src: url("./assets/home/fonts/MTNewDigitalDisplay-Medium.otf") format("opentype");
+        font-weight: 500;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "MTNewDigitalDisplay";
+        src: url("./assets/home/fonts/MTNewDigitalDisplay-Regular.otf") format("opentype");
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      /* ── Design Tokens ── */
+      :root {
+        --bg-page: #f5f5f5;
+        --bg-card: #ffffff;
+        --bg-header-list: #f5f5f6;
+        --header-start: #ffe74d;
+        --header-end: #ffdd19;
+        --brand-yellow: #ffdd00;
+        --text-primary: #111111;
+        --text-secondary: #858687;
+        --text-main: #1a1a1a;
+        --price-red: #ff2d19;
+        --price-red-deep: #f52916;
+        --promo-orange: #ff6200;
+        --promo-bg: #fff5eb;
+        --rank-text: #ab5415;
+        --rank-bg: rgba(255, 133, 44, 0.1);
+        --food-safety-green: #099104;
+        --food-safety-bg: #eeffed;
+        --delivery-orange: #ff8000;
+        --delivery-border: rgba(255, 116, 1, 0.3);
+        --delivery-tag-bg: #fff7ef;
+        --text-disabled: #d3d3d3;
+        --score-orange: #ff6000;
+        --must-order-text: #4d2f78;
+        --must-order-bg: #f8f2ff;
+        --price-bg-light: #fff1f0;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-page);
+        overflow-x: hidden;
+        scrollbar-width: none;
+      }
+
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* ══════════════════════════════════════
+         页面容器
+      ══════════════════════════════════════ */
+      .page {
+        width: 750px;
+        min-height: 1624px;
+        position: relative;
+        background: var(--bg-page);
+        margin: 0 auto;
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+
+      /* ══════════════════════════════════════
+         头部 Shell（750×583）
+      ══════════════════════════════════════ */
+      .header-shell {
+        position: relative;
+        width: 750px;
+        height: 583px;
+        overflow: hidden;
+        background: linear-gradient(180deg, var(--header-start) 0%, var(--header-end) 100%);
+        flex-shrink: 0;
+      }
+
+      .header-bg {
+        position: absolute;
+        left: 0; top: 0;
+        width: 750px; height: 320px;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      /* 金刚底色承托层（顶部圆角 40px） */
+      .kk-bottom-bg {
+        position: absolute;
+        left: 0; top: 260px;
+        width: 750px; height: 323px;
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        background: var(--bg-header-list);
+        pointer-events: none;
+      }
+
+      /* ── 状态栏（750×88） ── */
+      .status-bar {
+        position: absolute;
+        left: 0; top: 0;
+        width: 750px; height: 88px;
+      }
+      .status-time {
+        position: absolute;
+        left: 42px; top: 26px;
+        font-size: 30px; font-weight: 500; line-height: 1;
+        color: #111111;
+      }
+      .status-battery {
+        position: absolute; left: 672px; top: 34px;
+        width: 50px; height: 24px;
+      }
+      .status-wifi {
+        position: absolute; left: 632px; top: 34px;
+        width: 30px; height: 21px;
+      }
+      .status-signal {
+        position: absolute; left: 588px; top: 35px;
+        width: 34px; height: 21px;
+      }
+
+      /* ── 定位行（750×88，y=88） ── */
+      .mode-row {
+        position: absolute;
+        left: 0; top: 88px;
+        width: 750px; height: 88px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .mode-switch {
+        width: 201px; height: 40px;
+        display: flex; align-items: center; gap: 16px;
+      }
+      .mode-item { width: 84px; height: 40px; object-fit: contain; }
+      .mode-divider { width: 1px; height: 36px; background: rgba(0,0,0,0.3); }
+      .mode-item.secondary { opacity: 0.5; }
+      .location-area {
+        width: 366px; height: 40px;
+        display: flex; align-items: center;
+      }
+      .location-hit { width: 40px; height: 40px; flex-shrink: 0; }
+      .location-text {
+        width: 252px; height: 40px;
+        margin-left: 2px; margin-right: 2px;
+        font-size: 28px; font-weight: 500; line-height: 40px;
+        color: var(--text-primary);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .location-arrow { width: 20px; height: 20px; flex-shrink: 0; }
+      .msg-hit { margin-left: 12px; width: 40px; height: 40px; flex-shrink: 0; }
+
+      /* ── 搜索栏（710×68，x=20,y=176） ── */
+      .search-bar {
+        position: absolute;
+        left: 20px; top: 176px;
+        width: 710px; height: 68px;
+        border-radius: 34px;
+        background: #ffffff;
+        padding: 0 6px 0 20px;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .search-left {
+        width: 154px; height: 34px;
+        display: flex; align-items: center; gap: 2px;
+      }
+      .search-icon { width: 32px; height: 32px; }
+      .search-placeholder {
+        font-size: 24px; font-weight: 400; line-height: 32px;
+        color: rgba(17,17,17,0.6); white-space: nowrap;
+      }
+      .search-btn {
+        width: 104px; height: 56px;
+        border: 0; border-radius: 28px;
+        background: linear-gradient(135deg, #ffe74d 0%, #ffdd19 100%);
+        color: #1a1a1a;
+        font-size: 28px; font-weight: 500; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer;
+      }
+
+      /* ── 金刚（710×303，x=20,y=280） ── */
+      .kingkong-wrap {
+        position: absolute;
+        left: 20px; top: 280px;
+        width: 710px; height: 303px;
+        overflow: visible;
+      }
+      .kingkong-row-lg {
+        position: absolute;
+        left: 22px; top: 0;
+        width: 740px; height: 141px;
+        display: flex;
+        justify-content: flex-start;
+        gap: 28px;
+      }
+      .kingkong-row-sm {
+        position: absolute;
+        left: 25px; top: 161px;
+        width: 660px; height: 114px;
+        overflow: hidden;
+      }
+      .kingkong-row-sm.senior-entry-row {
+        left: 0;
+        width: 710px;
+      }
+      .kingkong-row-sm::-webkit-scrollbar { display: none; }
+      .kingkong-row-sm-track {
+        width: 100%;
+        display: flex; justify-content: space-between;
+      }
+      .kk-item-lg {
+        width: 100px; height: 141px;
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+        flex: 0 0 100px;
+      }
+      .kk-item-sm {
+        width: 100px;
+        height: 114px;
+        display: flex; flex-direction: column; align-items: center; gap: 6px;
+        flex-shrink: 0;
+      }
+      .kk-icon-lg { width: 100px; height: 100px; object-fit: contain; }
+      .kk-icon-sprite {
+        display: block;
+        flex: 0 0 100px;
+        background-repeat: no-repeat;
+        background-size: 750px 1624px;
+      }
+      .kk-icon-sm { width: 80px; height: 80px; object-fit: contain; }
+      .kk-title-lg {
+        width: 96px; height: 32px;
+        font-size: 24px; font-weight: 400; line-height: 32px;
+        text-align: center; color: #222426;
+        white-space: nowrap; overflow: hidden;
+      }
+      .kk-title-sm {
+        width: 100px; height: 32px;
+        font-size: 24px; font-weight: 400; line-height: 32px;
+        text-align: center; color: #222426;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .kk-pager {
+        position: absolute;
+        left: 330px; top: 295px;
+        width: 50px; height: 8px;
+      }
+
+      /* ══════════════════════════════════════
+         Feed Shell（内容流，y=583 起）
+      ══════════════════════════════════════ */
+      .feed-shell {
+        position: relative;
+        width: 750px;
+        margin-top: 20px;   /* 金刚底部指示条到橱窗顶部 20px */
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-page);
+      }
+
+      .senior-entry {
+        width: 710px;
+        height: 104px;
+        margin: 0;
+        border-radius: 22px;
+        background: #ffffff;
+        display: grid;
+        grid-template-columns: 76px 1fr 158px;
+        align-items: center;
+        column-gap: 14px;
+        padding: 0 18px;
+      }
+      .senior-entry-icon {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+      }
+      .phone-order-mark {
+        width: 72px;
+        height: 72px;
+        background-image: url("./assets/home/images/home-reference-entry.png");
+        background-repeat: no-repeat;
+        background-size: 750px 1624px;
+        background-position: -39px -480px;
+      }
+      .senior-entry-title {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+        font-size: 34px;
+        line-height: 40px;
+        font-weight: 700;
+        color: #111111;
+        white-space: nowrap;
+      }
+      .senior-entry-badge {
+        height: 32px;
+        padding: 0 8px;
+        border-radius: 10px;
+        background: #fff0ef;
+        color: #ff3b30;
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 500;
+      }
+      .senior-entry-sub {
+        margin-top: 4px;
+        color: #222426;
+        font-size: 26px;
+        line-height: 32px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .senior-entry-btn {
+        width: 140px;
+        height: 56px;
+        border: 0;
+        border-radius: 28px;
+        background: var(--brand-yellow);
+        color: #111111;
+        font-family: "MeituanType", "PingFang SC", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+      }
+      .kingkong-row-sm .senior-entry {
+        position: absolute;
+        left: 0;
+        top: 5px;
+      }
+
+      /* ══════════════════════════════════════
+         双橱窗（750×360）
+      ══════════════════════════════════════ */
+      .showcase-shell {
+        width: 750px;
+        height: 360px;
+        padding: 0 20px;
+        display: flex;
+        column-gap: 16px;
+      }
+      .showcase-card {
+        width: 347px; height: 360px;
+        border-radius: 24px;
+        background: var(--bg-card);
+        padding: 20px;
+        display: flex; flex-direction: column; row-gap: 16px;
+      }
+      .showcase-head {
+        height: 40px;
+        display: flex; align-items: center;
+      }
+      .showcase-title-group {
+        display: inline-flex; align-items: center; column-gap: 8px;
+      }
+      .showcase-title {
+        margin: 0;
+        height: 40px;
+        font-family: "MeituanType", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        font-size: 34px; font-weight: 700; line-height: 40px;
+        color: var(--text-primary); white-space: nowrap;
+      }
+      .showcase-subtitle {
+        font-size: 24px; font-weight: 400; line-height: 32px;
+        color: var(--text-secondary); white-space: nowrap;
+      }
+      .showcase-item {
+        width: 307px; height: 124px;
+        display: flex; column-gap: 12px;
+      }
+      .showcase-item-image {
+        width: 124px; height: 124px;
+        border-radius: 12px; object-fit: cover; flex-shrink: 0;
+      }
+      .showcase-item-info {
+        width: 171px; height: 124px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .showcase-merchant {
+        height: 40px;
+        font-size: 28px; font-weight: 500; line-height: 40px;
+        color: var(--text-primary);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .showcase-product {
+        height: 32px; margin-top: 2px;
+        font-size: 24px; font-weight: 400; line-height: 32px;
+        color: var(--text-primary);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .showcase-price-row {
+        height: 40px;
+        display: flex; align-items: baseline; column-gap: 4px;
+      }
+      .showcase-price-main {
+        color: var(--price-red);
+        display: inline-flex; align-items: baseline;
+        font-family: "MTNewDigitalDisplay", "MeituanType", sans-serif;
+        line-height: 1;
+      }
+      .showcase-currency { font-size: 24px; font-weight: 700; }
+      .showcase-price-int { font-size: 36px; font-weight: 700; }
+      .showcase-price-dec { font-size: 24px; font-weight: 700; }
+      .showcase-price-type {
+        font-size: 22px; font-weight: 400;
+        color: var(--price-red); white-space: nowrap;
+        /* 纯文字，无底色/圆角/内边距 */
+        background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0;
+      }
+
+      /* ══════════════════════════════════════
+         商家列表区
+      ══════════════════════════════════════ */
+      .merchant-section {
+        width: 710px;
+        margin-left: 20px;
+        margin-top: 16px;
+        display: flex; flex-direction: column;
+        position: relative;
+        background: var(--bg-page);
+      }
+
+      /* Feed Tab 栏（750×92，吸顶） */
+      .feed-tabs {
+        width: 710px; height: 92px;
+        display: flex; align-items: flex-start;
+        padding: 25px 0 0 20px;
+        column-gap: 34px;
+        position: sticky; top: 0; z-index: 30;
+        background: #ffffff;
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        box-shadow: none;
+      }
+      .feed-tabs.stuck {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+      .feed-tab {
+        position: relative;
+        height: 40px; line-height: 40px;
+        display: inline-flex; align-items: flex-start;
+        font-size: 34px; font-weight: 600;
+        color: #111111;
+        cursor: pointer;
+      }
+      .feed-tab.weak { color: #888888; }
+
+      /* 滑动指示线 */
+      .feed-tab-indicator {
+        position: absolute;
+        top: 72px; left: 20px;
+        width: 40px; height: 8px;
+        border-radius: 4px;
+        background: var(--brand-yellow);
+        transition: left 0.25s ease;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .merchant-filter-row {
+        width: 710px;
+        height: 72px;
+        padding: 8px 0 16px;
+        display: flex;
+        align-items: center;
+        column-gap: 12px;
+        background: #ffffff;
+        position: sticky;
+        top: 92px;
+        z-index: 29;
+      }
+      .filter-chip {
+        height: 48px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 12px;
+        background: #f7f7f8;
+        color: #575859;
+        font-size: 22px;
+        font-weight: 500;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+      }
+      .filter-chip.is-hot {
+        color: #ff3b30;
+      }
+      .filter-chip.is-selected {
+        color: #111111;
+        background: #fff3b8;
+        box-shadow: inset 0 0 0 2px #ffd21f;
+      }
+      .filter-menu {
+        width: 48px;
+        padding: 0;
+        flex-shrink: 0;
+      }
+      .filter-menu::before {
+        content: "";
+        width: 22px;
+        height: 16px;
+        display: block;
+        background:
+          linear-gradient(#575859, #575859) 0 0 / 22px 3px no-repeat,
+          linear-gradient(#575859, #575859) 0 6px / 22px 3px no-repeat,
+          linear-gradient(#575859, #575859) 0 12px / 22px 3px no-repeat;
+        border-radius: 2px;
+      }
+      .filter-panel {
+        position: absolute;
+        top: 164px;
+        left: 0;
+        z-index: 38;
+        width: 710px;
+        padding: 20px;
+        border-radius: 0 0 20px 20px;
+        background: #ffffff;
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+      }
+      .filter-panel[hidden] { display: none; }
+      .filter-panel-title {
+        margin-bottom: 14px;
+        color: #222426;
+        font-size: 24px;
+        line-height: 32px;
+        font-weight: 600;
+      }
+      .filter-panel-options {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .filter-reset {
+        margin-left: auto;
+        color: #777777;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      /* Tab 下方渐变背景（200px，白→灰） */
+      .merchant-list {
+        width: 710px;
+        padding: 0 0 180px;
+        display: flex; flex-direction: column; row-gap: 16px;
+        position: relative;
+      }
+      .merchant-list::before {
+        content: "";
+        position: absolute;
+        left: 0; top: 0;
+        width: 710px; height: 200px;
+        background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ══════════════════════════════════════
+         商家卡片 · 形态4（二合一新版）
+         750基线：1pt = 2px
+      ══════════════════════════════════════ */
+      .merchant-card {
+        width: 710px;
+        border-radius: 24px;   /* 12pt × 2 */
+        background: var(--bg-card);
+        position: relative;
+        z-index: 1;
+        padding: 20px;         /* 10pt × 2 */
+        overflow: visible;     /* ⚠️ 严禁 hidden */
+        flex-shrink: 0;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .merchant-empty {
+        position: relative;
+        z-index: 2;
+        width: 710px;
+        padding: 80px 20px;
+        border-radius: 24px;
+        color: #777777;
+        background: #ffffff;
+        font-size: 26px;
+        line-height: 38px;
+        text-align: center;
+      }
+
+      /* 商家主图（绝对定位，105pt×2=210px） */
+      .shop-image {
+        position: absolute;
+        top: 20px; left: 20px;
+        width: 210px; height: 210px;
+        border-radius: 16px;   /* 8pt × 2 */
+        object-fit: cover;
+        z-index: 2;
+      }
+
+      /* 三点更多按钮（绝对定位，top=12pt×2=24px，right=10pt×2=20px，12×12pt=24px） */
+      .more-btn {
+        position: absolute;
+        right: 20px; top: 24px;
+        width: 24px; height: 24px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        row-gap: 4.4px; z-index: 3;
+      }
+      .more-btn span {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--text-disabled);
+      }
+
+      /* 配送标签（绝对定位，top=31pt×2=62px，形态4） */
+      .delivery-tag {
+        position: absolute;
+        right: 20px; top: 62px;
+        width: 96px; height: 30px;
+        border-radius: 8px;    /* 4pt × 2 */
+        border: 2px solid var(--delivery-border);
+        background: var(--delivery-tag-bg);
+        color: var(--delivery-orange);
+        font-size: 20px; font-weight: 400;
+        display: flex; align-items: center; justify-content: center;
+        z-index: 3;
+      }
+
+      /* 右侧信息栈（margin-left = 10+105+8 = 123pt × 2 = 246px，视觉收紧到 230px） */
+      .merchant-right {
+        margin-left: 230px;
+        display: flex; flex-direction: column;
+      }
+
+      /* 商家名称（16pt×2=32px，Medium） */
+      .merchant-name {
+        height: 32px;
+        padding-right: 120px;
+        font-size: 32px; font-weight: 500; line-height: 32px;
+        color: var(--text-primary);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+
+      /* 月售行（含食安内联文字） */
+      .sale-row {
+        margin-top: 11px;
+        height: 24px;
+        display: flex; align-items: center; column-gap: 8px;
+        font-size: 22px; font-weight: 400; line-height: 24px;
+        color: var(--text-secondary);
+        padding-right: 120px;
+      }
+      .sale-row .safety-inline { color: var(--food-safety-green); }
+
+      /* 配送信息行 */
+      .delivery-row {
+        margin-top: 8px;
+        height: 24px;
+        width: 100%;
+        display: flex; align-items: center;
+        font-size: 22px; font-weight: 400; line-height: 24px;
+        color: var(--text-secondary);
+      }
+      .delivery-fee { display: flex; column-gap: 8px; }
+      .distance-time { display: flex; column-gap: 8px; margin-left: auto; }
+
+      /* 评分+标签行 */
+      .score-tag-row {
+        margin-top: 14px;
+        min-height: 36px;
+        display: flex; align-items: center; column-gap: 8px;
+      }
+      .score-badge {
+        display: inline-flex; align-items: center;
+        color: var(--score-orange); flex-shrink: 0;
+      }
+      .score-badge strong, .score-badge em { font-weight: 500; }
+      .score-num { font-size: 28px; font-weight: 500; font-family: "MTNewDigitalDisplay", "MeituanType", sans-serif; }
+      .score-unit { font-size: 22px; font-weight: 500; }
+      .tag-list {
+        min-width: 0;
+        display: flex; align-items: center; column-gap: 8px;
+        overflow: hidden;
+      }
+      .tag {
+        max-width: 250px; height: 36px;
+        border-radius: 8px; padding: 0 12px;
+        display: inline-flex; align-items: center;
+        font-size: 22px; font-weight: 400;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .tag.promo { background: var(--promo-bg); color: var(--promo-orange); }
+      .tag.rank  { background: var(--rank-bg);  color: var(--rank-text); }
+      .tag.safety { background: var(--food-safety-bg); color: var(--food-safety-green); }
+      .tag.must  { background: var(--must-order-bg); color: var(--must-order-text); }
+
+      /* 神券膨胀条（24px高，fit-content，渐变） */
+      .coupon-bar {
+        margin-top: 12px;
+        height: 48px;
+        width: fit-content;
+        border-radius: 12px;
+        background: linear-gradient(to left, #fff1f0 0%, rgba(255,241,240,0.557) 24%, #ffffff 100%);
+        display: inline-flex; align-items: center;
+        column-gap: 12px;
+        padding: 0 12px 0 0;
+        align-self: flex-start;
+      }
+      .coupon-logo {
+        margin-left: 0;
+        height: 24px; width: auto;
+        display: block; object-fit: contain; flex-shrink: 0;
+      }
+      .coupon-item {
+        color: #f52916;
+        font-size: 24px; font-weight: 400;
+        white-space: nowrap;
+      }
+      .coupon-item .amt {
+        font-size: 28px; font-weight: 500;
+        font-family: "MTNewDigitalDisplay", "MeituanType", sans-serif;
+        line-height: 1;
+        display: inline-block;
+        transform: translateY(2px);
+      }
+      .coupon-divider {
+        width: 2px; height: 24px;
+        background: rgba(255,45,25,0.2);
+      }
+
+      /* ══════════════════════════════════════
+         底部 Tab Bar（750×154，fixed）
+      ══════════════════════════════════════ */
+      .tabbar {
+        position: fixed;
+        left: 50%; bottom: 0;
+        transform: translateX(-50%);
+        width: 750px; height: 154px;
+        padding: 20px 71px 56px;
+        display: flex; justify-content: space-between; align-items: flex-start;
+        background: #ffffff;
+        box-shadow: 0 -1px 0 0 #f1f1f2;
+        z-index: 50;
+      }
+      .tabbar-placeholder {
+        width: 750px; height: 154px; flex-shrink: 0;
+      }
+      .tab-item {
+        width: 50px; height: 78px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: space-between;
+      }
+      .tab-icon  { width: 44px; height: 44px; object-fit: contain; }
+      .tab-label { width: 44px; height: 31px; object-fit: contain; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+
+      <!-- ══ 头部 Shell ══ -->
+      <section class="header-shell">
+        <img class="header-bg" src="./assets/home/images/870bf0a4efd974385f6e1eb28048d261.svg" alt="" aria-hidden="true" />
+        <div class="kk-bottom-bg" aria-hidden="true"></div>
+
+        <!-- 状态栏 -->
+        <div class="status-bar">
+          <div class="status-time">09:41</div>
+          <img class="status-battery" src="./assets/home/images/8191d6b2a81ea861ef85d4b7bc8c880e.svg" alt="" aria-hidden="true" />
+          <img class="status-wifi"    src="./assets/home/images/e3c95f9aa9edbd498161871aaeb4e57d.svg" alt="" aria-hidden="true" />
+          <img class="status-signal"  src="./assets/home/images/d7075ed47fbf5700bd3f067215d134ec.svg" alt="" aria-hidden="true" />
+        </div>
+
+        <!-- 定位行 -->
+        <div class="mode-row">
+          <div class="mode-switch">
+            <img class="mode-item"           src="./assets/home/images/835fa4705b233f917d2cad244c411c2b.png" alt="首页" />
+            <div class="mode-divider"></div>
+            <img class="mode-item secondary" src="./assets/home/images/c8a63401692a3a0e2a41c2375e33c260.png" alt="自取" />
+          </div>
+          <div class="location-area">
+            <img class="location-hit"   src="./assets/home/images/4be106fea909aa1671140f7e8d968d24.png" alt="定位" />
+            <div class="location-text">融新科技中心F座1层</div>
+            <img class="location-arrow" src="./assets/home/images/f44c78a0b282d9ad0f3ddf2955d441fa.png" alt="" aria-hidden="true" />
+            <img class="msg-hit"        src="./assets/home/images/024f96ee68368966b27c69cf7b90652e.png" alt="" aria-hidden="true" onerror="this.style.visibility='hidden'" />
+          </div>
+        </div>
+
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+          <div class="search-left">
+            <img class="search-icon" src="./assets/home/images/06fb45470865327115e45974ae1c6c21.svg" alt="" aria-hidden="true" />
+            <span class="search-placeholder">搜索默认词</span>
+          </div>
+          <button class="search-btn" type="button">搜索</button>
+        </div>
+
+        <!-- 金刚 -->
+        <div class="kingkong-wrap">
+          <div class="kingkong-row-lg" id="kkRowLg"></div>
+          <div class="kingkong-row-sm senior-entry-row" id="kkRowSm">
+            <section class="senior-entry" aria-label="熟店电话点餐">
+              <div class="phone-order-mark" aria-hidden="true"></div>
+              <div>
+                <div class="senior-entry-title">熟店电话点餐</div>
+                <div class="senior-entry-sub">电话直接说 更快更省心</div>
+              </div>
+              <a class="senior-entry-btn" id="seniorUseBtn" href="./phone-order.html">去打电话</a>
+            </section>
+          </div>
+          <img class="kk-pager" src="./assets/home/images/64ddafc3b1e5df60550798009b6b12a4.svg" alt="" aria-hidden="true" />
+        </div>
+      </section>
+
+      <!-- ══ Feed Shell ══ -->
+      <section class="feed-shell">
+
+        <!-- 双橱窗 -->
+        <div class="showcase-shell" id="showcaseShell"></div>
+
+        <!-- 商家列表区 -->
+        <section class="merchant-section">
+          <div class="feed-tabs" id="feedTabs">
+            <span class="feed-tab active">附近商家</span>
+            <span class="feed-tab weak">特价外卖</span>
+            <div class="feed-tab-indicator" id="feedTabIndicator" aria-hidden="true"></div>
+          </div>
+          <div class="merchant-filter-row" aria-label="商家筛选">
+            <button class="filter-chip is-hot" type="button" data-filter="discount" aria-pressed="false">满30减18</button>
+            <button class="filter-chip" type="button" data-filter="fast" aria-pressed="false">30分钟内</button>
+            <button class="filter-chip" type="button" data-filter="brand" aria-pressed="false">品牌商家</button>
+            <button class="filter-chip" type="button" data-filter="delivery" aria-pressed="false">减配送费</button>
+            <button class="filter-chip filter-menu" type="button" id="filterMenuButton" aria-label="更多筛选" aria-expanded="false"></button>
+          </div>
+          <div class="filter-panel" id="filterPanel" hidden>
+            <div class="filter-panel-title">更多筛选</div>
+            <div class="filter-panel-options">
+              <button class="filter-chip" type="button" data-filter="highScore" aria-pressed="false">评分4.8以上</button>
+              <button class="filter-chip" type="button" data-filter="nearby" aria-pressed="false">1.5km内</button>
+              <button class="filter-chip" type="button" data-filter="dineIn" aria-pressed="false">堂食店</button>
+              <button class="filter-chip filter-reset" type="button" id="filterReset">重置</button>
+            </div>
+          </div>
+          <div class="merchant-list" id="merchantList"></div>
+        </section>
+
+      </section>
+
+      <!-- Tab Bar 占位 -->
+      <div class="tabbar-placeholder" aria-hidden="true"></div>
+
+      <!-- 底部 Tab Bar -->
+      <footer class="tabbar" aria-label="底部导航">
+        <div class="tab-item">
+          <img class="tab-icon"  src="./assets/home/images/1f1f631faa11c77203d40e2d45dcae6d.svg" alt="首页图标" />
+          <img class="tab-label" src="./assets/home/images/6a94dbfbd0372e23e20b9bd48d7c37d3.png"  alt="首页" />
+        </div>
+        <div class="tab-item">
+          <img class="tab-icon"  src="./assets/home/images/2685c5eb439f3862c91c77709094158f.png" alt="会员图标" />
+          <img class="tab-label" src="./assets/home/images/3ead1092529f7e1f357335b18ac9d8a4.png"  alt="会员" />
+        </div>
+        <div class="tab-item">
+          <img class="tab-icon"  src="./assets/home/images/7cdc15be9f34011be73a7c721b46ece8.png" alt="订单图标" />
+          <img class="tab-label" src="./assets/home/images/52e3a21696f9fe4717fa7bd0f83a12a9.png"  alt="订单" />
+        </div>
+        <div class="tab-item">
+          <img class="tab-icon"  src="./assets/home/images/092e22fd43528416ea566388b5dcbe4e.png" alt="我的图标" />
+          <img class="tab-label" src="./assets/home/images/a792db92029fad1d2a31840d195a9d29.png"  alt="我的" />
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const ASSET = "./assets/home/images";
+
+      /* ── 金刚数据 ── */
+      const kingkongPrimary = [
+        { name: "美食",   icon: `${ASSET}/8aa08648848a0460507eb732e0b17a39.svg` },
+        { name: "甜点饮品", icon: `${ASSET}/6c7bae3bb3a261985bf09d8b35f4d579.svg` },
+        { name: "超市便利", icon: `${ASSET}/f0a52eaa4cec4db5713e5a5077bfbd02.svg` },
+        { name: "拼好饭", sprite: `${ASSET}/home-reference-entry.png`, spritePosition: "-435px -282px" },
+        { name: "美团买药", icon: `${ASSET}/9f5c256fd9ad199ccd0bcf52b552452f.png` },
+        { name: "蔬菜水果", icon: `${ASSET}/03293934195b69bc63a87182c10b195a.svg` },
+      ];
+      const kingkongSecondary = [
+        { name: "午餐优选", icon: `${ASSET}/2e58210abd4d8415df35e083445e50f0.svg` },
+        { name: "买酒",   icon: `${ASSET}/add96cff75bdcca06f2319cbdcadbfca.svg` },
+        { name: "津贴联盟", icon: `${ASSET}/c25b25a704361ae0a55d4cac791137e5.svg` },
+        { name: "团好货",  icon: `${ASSET}/1bcd8179523d4dda4d75023f4690b803.svg` },
+        { name: "全城臻选", icon: `${ASSET}/74c8a93e16b7f0610f2b359ab842a6ab.svg` },
+      ];
+
+      /* ── 双橱窗数据 ── */
+      const showcaseCards = [
+        {
+          title: "超值一口价",
+          items: [
+            { merchant: "超级碗FOOD", product: "冰鲜柠檬水",   int: "72", dec: ".9", type: "一口价", image: `${ASSET}/07e27334f00717583cb5996e8fed8180.png` },
+            { merchant: "袁记云饺",   product: "双拼鲜肉云吞", int: "52", dec: ".9", type: "特惠价", image: `${ASSET}/513035937efe28ff2943fcc2a796e33c.svg` },
+          ],
+        },
+        {
+          title: "新版拼好饭",
+          items: [
+            { merchant: "蜜雪冰城", product: "冰鲜柠檬水",   int: "9",  dec: ".9", type: "拼团价", image: `${ASSET}/5bf421fa933f7e50eaca4636d9dd9d13.png` },
+            { merchant: "袁记云饺", product: "双拼鲜肉云吞", int: "18", dec: ".8", type: "精选价", image: `${ASSET}/c2b9fe60bbea2126e926a57d667f761d.svg` },
+          ],
+        },
+      ];
+
+      /* ── 商家列表数据（形态4） ── */
+      const merchantForm4 = [
+        {
+          name: "CUP ONE(望京麒麟社店)",
+          image: `${ASSET}/462d9399b467edc1cd653d098c0a969d.png`,
+          deliveryTag: "美团专送",
+          start: "20", fee: "11.1",
+          distance: "2.5km", time: "29分钟",
+          score: "4.9",
+          sale: "月售6328", safety: "堂食店 · 明厨亮灶",
+          tags: ["大众点评高分店铺", "千人收藏"],
+          coupons: [{ full: "50", minus: "10" }, { full: "100", minus: "20" }],
+        },
+        {
+          name: "花小小新疆炒米粉(第6档口)",
+          image: `${ASSET}/5bf421fa933f7e50eaca4636d9dd9d13.png`,
+          deliveryTag: "美团快送",
+          start: "20", fee: "11.1",
+          distance: "2.5km", time: "29分钟",
+          score: "4.5",
+          sale: "月售6328", safety: "无堂食 · 明厨亮灶",
+          tags: ["望京火锅四神榜第1名 ›"],
+          coupons: [{ full: "15", minus: "8" }, { full: "25", minus: "12" }, { text: "新客减1" }],
+        },
+        {
+          name: "阿香米线(望京凯德MALL店)",
+          image: `${ASSET}/462d9399b467edc1cd653d098c0a969d.png`,
+          deliveryTag: "美团快送",
+          start: "18", fee: "6.5",
+          distance: "1.9km", time: "31分钟",
+          score: "4.8",
+          sale: "月售4550", safety: "明厨亮灶",
+          tags: ["近30天176人复购", "米线热销榜第1名 ›"],
+          coupons: [{ full: "35", minus: "7" }, { full: "69", minus: "15" }],
+        },
+        {
+          name: "袁记云饺(望京SOHO店)",
+          image: `${ASSET}/e60dc8def12122fb2256aec7b3c79485.png`,
+          deliveryTag: "美团专送",
+          start: "16", fee: "5.2",
+          distance: "1.1km", time: "26分钟",
+          score: "4.9",
+          sale: "月售5213", safety: "堂食店",
+          tags: ["千人收藏", "云吞人气榜第2名 ›"],
+          coupons: [{ full: "30", minus: "6" }, { full: "60", minus: "14" }],
+        },
+        {
+          name: "南城香(望京悠乐汇店)",
+          image: `${ASSET}/462d9399b467edc1cd653d098c0a969d.png`,
+          deliveryTag: "美团快送",
+          start: "25", fee: "7.0",
+          distance: "2.8km", time: "36分钟",
+          score: "4.7",
+          sale: "月售7021", safety: "堂食店 · 明厨亮灶",
+          tags: ["早餐好评榜第1名 ›", "近30天220人复购"],
+          coupons: [{ full: "45", minus: "8" }, { full: "88", minus: "16" }],
+        },
+        {
+          name: "和府捞面(望京华彩店)",
+          image: `${ASSET}/e60dc8def12122fb2256aec7b3c79485.png`,
+          deliveryTag: "美团专送",
+          start: "28", fee: "8.0",
+          distance: "2.2km", time: "33分钟",
+          score: "4.8",
+          sale: "月售3890", safety: "明厨亮灶",
+          tags: ["大众点评高分店铺", "面馆热销榜第3名 ›"],
+          coupons: [{ full: "40", minus: "9" }, { full: "75", minus: "18" }],
+        },
+        {
+          name: "吉野家(望京方恒店)",
+          image: `${ASSET}/462d9399b467edc1cd653d098c0a969d.png`,
+          deliveryTag: "美团专送",
+          start: "20", fee: "6.8",
+          distance: "1.6km", time: "27分钟",
+          score: "4.7",
+          sale: "月售6120", safety: "堂食店",
+          tags: ["套餐回头客多", "千人收藏"],
+          coupons: [{ full: "29", minus: "5" }, { full: "58", minus: "12" }],
+        },
+        {
+          name: "西少爷肉夹馍(望京店)",
+          image: `${ASSET}/e60dc8def12122fb2256aec7b3c79485.png`,
+          deliveryTag: "美团快送",
+          start: "15", fee: "5.0",
+          distance: "1.3km", time: "24分钟",
+          score: "4.8",
+          sale: "月售4782", safety: "明厨亮灶",
+          tags: ["近30天150人复购", "小吃热卖榜第1名 ›"],
+          coupons: [{ full: "25", minus: "4" }, { full: "49", minus: "10" }],
+        },
+      ];
+
+      /* ── 工具函数 ── */
+      function normalizeDec(dec) {
+        const raw = String(dec ?? "").trim().replace(/^0?\./, "");
+        return "." + (raw[0] ?? "0");
+      }
+
+      function getTagClass(tag) {
+        if (tag.includes("榜")) return "rank";
+        if (tag.includes("复购") || tag.includes("收藏") || tag.includes("高分") || tag.includes("热门")) return "promo";
+        return "promo";
+      }
+
+      /* ── 渲染金刚 ── */
+      function renderKingkong() {
+        const lg = document.getElementById("kkRowLg");
+        lg.innerHTML = kingkongPrimary.map(item => `
+          <div class="kk-item-lg">
+            ${item.sprite
+              ? `<span class="kk-icon-lg kk-icon-sprite" role="img" aria-label="${item.name}" style="background-image:url('${item.sprite}');background-position:${item.spritePosition}"></span>`
+              : `<img class="kk-icon-lg" src="${item.icon}" alt="${item.name}" />`}
+            <div class="kk-title-lg">${item.name}</div>
+          </div>`).join("");
+      }
+
+      /* ── 渲染双橱窗 ── */
+      function renderShowcase() {
+        const shell = document.getElementById("showcaseShell");
+        shell.innerHTML = showcaseCards.map(card => `
+          <article class="showcase-card">
+            <div class="showcase-head">
+              <div class="showcase-title-group">
+                <h2 class="showcase-title">${card.title}</h2>
+              </div>
+            </div>
+            ${card.items.map(item => `
+              <div class="showcase-item">
+                <img class="showcase-item-image" src="${item.image}" alt="${item.merchant} ${item.product}" />
+                <div class="showcase-item-info">
+                  <div>
+                    <div class="showcase-merchant">${item.merchant}</div>
+                    <div class="showcase-product">${item.product}</div>
+                  </div>
+                  <div class="showcase-price-row">
+                    <div class="showcase-price-main">
+                      <span class="showcase-currency">¥</span>
+                      <span class="showcase-price-int">${item.int}</span>
+                      <span class="showcase-price-dec">${normalizeDec(item.dec)}</span>
+                    </div>
+                    <span class="showcase-price-type">${item.type}</span>
+                  </div>
+                </div>
+              </div>`).join("")}
+          </article>`).join("");
+      }
+
+      /* ── 渲染神券膨胀条 ── */
+      function renderCouponBar(coupons) {
+        const items = coupons.map((c, i) => {
+          const divider = i > 0 ? '<div class="coupon-divider"></div>' : "";
+          if (c.text) return `${divider}<span class="coupon-item">${c.text}</span>`;
+          return `${divider}<span class="coupon-item">满<span class="amt">${c.full}</span>减<span class="amt">${c.minus}</span></span>`;
+        }).join("");
+        return `
+          <div class="coupon-bar">
+            <img class="coupon-logo" src="./assets/home/images/coupon-logo-shenquan@2x.png" alt="神券" />
+            ${items}
+          </div>`;
+      }
+
+      /* ── 渲染商家列表（形态4） ── */
+      const activeMerchantFilters = new Set();
+
+      function merchantMatches(item) {
+        const minute = Number.parseInt(item.time, 10);
+        const distance = Number.parseFloat(item.distance);
+        const score = Number.parseFloat(item.score);
+        const couponMax = Math.max(0, ...(item.coupons || []).map(c => Number(c.minus || 0)));
+        const brandNames = ["CUP ONE", "阿香米线", "袁记云饺", "南城香", "和府捞面", "吉野家"];
+        const checks = {
+          discount: couponMax >= 18,
+          fast: minute <= 30,
+          brand: brandNames.some(name => item.name.includes(name)),
+          delivery: Number.parseFloat(item.fee) <= 5.2,
+          highScore: score >= 4.8,
+          nearby: distance <= 1.5,
+          dineIn: item.safety.includes("堂食店") && !item.safety.includes("无堂食"),
+        };
+        return [...activeMerchantFilters].every(filter => checks[filter]);
+      }
+
+      function renderMerchant() {
+        const list = document.getElementById("merchantList");
+        const visibleMerchants = merchantForm4.filter(merchantMatches);
+        list.innerHTML = visibleMerchants.length ? visibleMerchants.map(item => {
+          const tagsHtml = (item.tags || []).map(tag =>
+            `<span class="tag ${getTagClass(tag)}">${tag}</span>`).join("");
+          const safetyText = String(item.safety || "").replace(/\s*·\s*/g, " · ");
+          return `
+            <article class="merchant-card">
+              <img class="shop-image" src="${item.image}" alt="${item.name}" />
+              <div class="more-btn" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="delivery-tag">${item.deliveryTag}</div>
+              <div class="merchant-right">
+                <div class="merchant-name">${item.name}</div>
+                <div class="sale-row">
+                  <span>${item.sale}</span>
+                  <span class="safety-inline">${safetyText}</span>
+                </div>
+                <div class="delivery-row">
+                  <div class="delivery-fee">
+                    <span>起送 ¥${item.start}</span>
+                    <span>配送 ¥${item.fee}</span>
+                  </div>
+                  <div class="distance-time">
+                    <span>${item.distance}</span>
+                    <span>${item.time}</span>
+                  </div>
+                </div>
+                <div class="score-tag-row">
+                  <div class="score-badge">
+                    <span class="score-num">${item.score}</span>
+                    <span class="score-unit">分</span>
+                  </div>
+                  <div class="tag-list">${tagsHtml}</div>
+                </div>
+                ${renderCouponBar(item.coupons || [])}
+              </div>
+            </article>`;
+        }).join("") : '<div class="merchant-empty">没有同时符合这些条件的商家<br/>可以减少一个筛选条件再试试</div>';
+      }
+
+      function syncFilterButtons() {
+        document.querySelectorAll("[data-filter]").forEach(button => {
+          const selected = activeMerchantFilters.has(button.dataset.filter);
+          button.classList.toggle("is-selected", selected);
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
+
+      document.querySelectorAll("[data-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          if (activeMerchantFilters.has(filter)) activeMerchantFilters.delete(filter);
+          else activeMerchantFilters.add(filter);
+          syncFilterButtons();
+          renderMerchant();
+        });
+      });
+
+      const filterPanel = document.getElementById("filterPanel");
+      const filterMenuButton = document.getElementById("filterMenuButton");
+      filterMenuButton.addEventListener("click", () => {
+        const opening = filterPanel.hidden;
+        filterPanel.hidden = !opening;
+        filterMenuButton.classList.toggle("is-selected", opening);
+        filterMenuButton.setAttribute("aria-expanded", String(opening));
+      });
+      document.getElementById("filterReset").addEventListener("click", () => {
+        activeMerchantFilters.clear();
+        syncFilterButtons();
+        renderMerchant();
+      });
+
+      /* ── 初始化渲染 ── */
+      renderKingkong();
+      renderShowcase();
+      renderMerchant();
+
+      const seniorUseBtn = document.getElementById("seniorUseBtn");
+      if (seniorUseBtn) {
+        seniorUseBtn.addEventListener("click", (event) => {
+          if (window.parent === window) return;
+          event.preventDefault();
+          window.parent.postMessage({ type: "open-phone-order" }, window.location.origin);
+        });
+      }
+
+      /* ── Feed Tab 吸顶检测 ── */
+      (function initStickyDetection() {
+        const feedTabs = document.getElementById("feedTabs");
+        if (!feedTabs) return;
+        let isStuck = false;
+        function syncStickyState() {
+          const rect = feedTabs.getBoundingClientRect();
+          const shouldStuck = rect.top <= 2;
+          if (shouldStuck && !isStuck) {
+            isStuck = true;
+            feedTabs.classList.add("stuck");
+          } else if (!shouldStuck && isStuck) {
+            isStuck = false;
+            feedTabs.classList.remove("stuck");
+          }
+        }
+        window.addEventListener("scroll", syncStickyState, { passive: true });
+        window.addEventListener("resize", syncStickyState);
+        syncStickyState();
+      })();
+
+      /* ── Feed Tab 点击切换 + 指示线动画 ── */
+      (function initTabSwitch() {
+        const feedTabs = document.getElementById("feedTabs");
+        const indicator = document.getElementById("feedTabIndicator");
+        if (!feedTabs || !indicator) return;
+        const tabs = feedTabs.querySelectorAll(".feed-tab");
+        const INDICATOR_W = 40;
+        function moveIndicator(tabEl) {
+          const left = tabEl.offsetLeft + (tabEl.offsetWidth - INDICATOR_W) / 2;
+          indicator.style.left = left + "px";
+        }
+        const activeTab = feedTabs.querySelector(".feed-tab.active");
+        if (activeTab) moveIndicator(activeTab);
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener("click", function () {
+            tabs.forEach((t, i) => {
+              t.classList.toggle("active", i === idx);
+              t.classList.toggle("weak",   i !== idx);
+            });
+            moveIndicator(tab);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>电话点餐 · 中间页方案对比</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-height: 100%; margin: 0; }
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-top: 48px;
+        overflow: hidden;
+        color: #222;
+        background: #f2f3f5;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      }
+      .flow-stage {
+        position: relative;
+        width: min(375px, 100vw, calc((100dvh - 48px) * 750 / 1624));
+        aspect-ratio: 750 / 1624;
+        overflow: hidden;
+        background: #f5f5f5;
+      }
+      .flow-frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #f5f5f5;
+      }
+      .variant-console {
+        position: fixed;
+        top: 8px;
+        left: 50%;
+        z-index: 10;
+        width: 152px;
+        padding: 3px;
+        border: 1px solid #e2e2e2;
+        border-radius: 7px;
+        background: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        transform: translateX(-50%);
+      }
+      .variant-console h1,
+      .variant-console p,
+      .variant-status { display: none; }
+      .variant-segmented {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        padding: 0;
+        border-radius: 5px;
+        background: #f2f2f2;
+      }
+      .variant-button {
+        min-height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        color: #555;
+        background: transparent;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .variant-button.active {
+        color: #111;
+        background: #ffd900;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      @media (max-width: 860px) {
+        body { align-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="flow-stage" aria-label="电话点餐完整链路预览">
+      <iframe class="flow-frame" id="flowFrame" title="电话点餐完整链路" allow="autoplay"></iframe>
+    </main>
+    <aside class="variant-console" aria-label="中间页方案切换">
+      <h1>中间页方案</h1>
+      <p>切换后从外卖首页重新体验</p>
+      <div class="variant-segmented" role="group" aria-label="选择中间页方案">
+        <button class="variant-button" type="button" data-variant="C">方案 C</button>
+        <button class="variant-button" type="button" data-variant="D">方案 D</button>
+      </div>
+      <span class="variant-status" id="variantStatus"></span>
+    </aside>
+    <script>
+      const flowFrame = document.getElementById("flowFrame");
+      const variantStatus = document.getElementById("variantStatus");
+      const variantButtons = [...document.querySelectorAll("[data-variant]")];
+      let activeVariant = sessionStorage.getItem("phoneOrder:middleVariant") === "D" ? "D" : "C";
+
+      function loadVariant(variant) {
+        activeVariant = variant;
+        sessionStorage.setItem("phoneOrder:middleVariant", variant);
+        variantButtons.forEach(button => {
+          const active = button.dataset.variant === variant;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        variantStatus.textContent = `当前使用方案 ${variant}`;
+        flowFrame.src = `./flow-home.html?variant=${variant}&r=${Date.now()}`;
+      }
+
+      variantButtons.forEach(button => {
+        button.addEventListener("click", () => loadVariant(button.dataset.variant));
+      });
+
+      loadVariant(activeVariant);
+    </script>
+  </body>
+</html>

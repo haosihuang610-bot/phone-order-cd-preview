@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>美团外卖 · 熟店电话点餐</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 0;
+        overflow: auto;
+        overscroll-behavior: none;
+        background: #f5f5f5;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .phone {
+        position: relative;
+        width: var(--phone-width, min(375px, 100vw));
+        background: #f5f5f5;
+      }
+
+      .phone-glass {
+        display: none;
+      }
+
+      .screen {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 750 / 1624;
+        overflow: hidden;
+        background: #f5f5f5;
+      }
+
+      .screen-inner {
+        width: 750px;
+        height: 1624px;
+        transform: scale(var(--phone-scale, 0.5));
+        transform-origin: left top;
+      }
+
+      .entry-hit-target {
+        position: absolute;
+        left: 74.4%;
+        top: 29.99%;
+        z-index: 4;
+        width: 21.07%;
+        height: 3.94%;
+        border-radius: 999px;
+        background: transparent;
+      }
+
+      iframe {
+        display: block;
+        width: 750px;
+        height: 1624px;
+        border: 0;
+        background: #f5f5f5;
+        color-scheme: light;
+      }
+
+      .side-button {
+        display: none;
+      }
+
+      .volume-button {
+        display: none;
+      }
+
+      .volume-button.second {
+        top: 294px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <main class="phone" aria-label="美团外卖首页真机预览">
+      <div class="volume-button" aria-hidden="true"></div>
+      <div class="volume-button second" aria-hidden="true"></div>
+      <div class="side-button" aria-hidden="true"></div>
+      <div class="phone-glass" aria-hidden="true"></div>
+      <div class="screen" id="screen">
+        <div class="screen-inner" id="screenInner">
+          <iframe id="demoFrame" src="about:blank" title="美团外卖首页 H5" loading="eager" allow="autoplay"></iframe>
+        </div>
+        <a class="entry-hit-target" id="entryHitTarget" href="./phone-order-c.html" aria-label="去打电话，进入电话点餐"></a>
+      </div>
+    </main>
+
+    <script>
+      const screen = document.getElementById("screen");
+      const screenInner = document.getElementById("screenInner");
+      const phone = document.querySelector(".phone");
+      const demoFrame = document.getElementById("demoFrame");
+      const entryHitTarget = document.getElementById("entryHitTarget");
+      const previewPath = "./home-exact.html?v=reference-20260723-1";
+      const variant = new URLSearchParams(location.search).get("variant") === "D" ? "D" : "C";
+      const middlePage = variant === "D" ? "./phone-order-d.html" : "./phone-order-c.html";
+      entryHitTarget.href = middlePage;
+
+      // Prevent an embedded page restored from browser history from showing an old prototype build.
+      demoFrame.src = `${previewPath}&r=${Date.now()}`;
+
+      window.addEventListener("message", (event) => {
+        if (event.origin !== window.location.origin) return;
+        if (event.data?.type === "open-phone-order") {
+          window.location.href = middlePage;
+        }
+      });
+
+      function syncScale() {
+        const viewport = window.visualViewport || window;
+        const maxByWidth = viewport.width;
+        const maxByHeight = viewport.height * 750 / 1624;
+        const phoneWidth = Math.min(375, maxByWidth, maxByHeight);
+        phone.style.setProperty("--phone-width", `${phoneWidth}px`);
+        const scale = screen.clientWidth / 750;
+        screenInner.style.setProperty("--phone-scale", String(scale));
+      }
+
+      window.addEventListener("resize", syncScale);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncScale);
+      }
+      syncScale();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --wm-color-brand: #ffd100;
+  --wm-color-brand-strong: #292100;
+  --wm-color-brand-soft: #fff7bf;
+  --wm-color-accent: #1f8a70;
+  --wm-color-danger: #d93025;
+  --wm-color-page: #f3f8f5;
+  --wm-color-surface: #fbfffd;
+  --wm-color-surface-raised: #ffffff;
+  --wm-color-ink: #1d2520;
+  --wm-color-ink-muted: #62716a;
+  --wm-color-line: #dbe8e0;
+  --wm-color-line-strong: #bed1c6;
+
+  --wm-space-1: 4px;
+  --wm-space-2: 8px;
+  --wm-space-3: 12px;
+  --wm-space-4: 16px;
+  --wm-space-5: 20px;
+  --wm-space-6: 24px;
+  --wm-space-7: 32px;
+  --wm-space-8: 40px;
+
+  --wm-radius-sm: 6px;
+  --wm-radius-md: 8px;
+  --wm-radius-lg: 12px;
+
+  --wm-font-size-xs: 12px;
+  --wm-font-size-sm: 13px;
+  --wm-font-size-md: 15px;
+  --wm-font-size-lg: 18px;
+  --wm-font-size-xl: 26px;
+
+  /* 弹窗语义字号：以 375px 逻辑画布为准，禁止按桌面预览尺寸反推 */
+  --wm-modal-title-size: 18px;
+  --wm-modal-body-size: 14px;
+  --wm-modal-amount-size: 15px;
+  --wm-modal-total-label-size: 18px;
+  --wm-modal-total-symbol-size: 20px;
+  --wm-modal-total-number-size: 24px;
+  --wm-modal-button-size: 16px;
+
+  --wm-shadow-panel: 0 16px 48px rgba(36, 64, 48, 0.11);
+
+  --wm-order-bg-page: #f5f5f5;
+  --wm-order-bg-card: #ffffff;
+  --wm-order-bg-subtle: #fafafa;
+  --wm-order-brand-orange: #ff7700;
+  --wm-order-progress-active: #ffd600;
+  --wm-order-progress-inactive: #eeeeee;
+  --wm-order-text-primary: #111111;
+  --wm-order-text-secondary: #555555;
+  --wm-order-text-weak: #999999;
+  --wm-order-image-placeholder: #d8d8d8;
+  --wm-order-radius-card: 12px;
+  --wm-order-radius-pill: 9999px;
+
+  /* ===== 搜索结果页专用 Token ===== */
+  /* 颜色 */
+  --wm-search-bg-page: #E8E8E8;           /* 桌面级外层背景 */
+  --wm-search-bg-frame: #F7F7F7;          /* 手机容器背景 / 列表区背景 */
+  --wm-search-bg-card: #FFFFFF;           /* 商家卡片白色底 */
+  --wm-search-bg-search-box: #F5F5F5;    /* NavBar 搜索框背景 */
+  --wm-search-tab-active: #FFDD00;        /* Tab 激活指示条 */
+  --wm-search-brand-orange: #FF7700;      /* 美团快送标签文字色 */
+  --wm-search-text-primary: #111111;      /* 商家名、商品名、数字 */
+  --wm-search-text-secondary: #555555;    /* 月售/起送/配送/距离等辅助信息 */
+  --wm-search-price-red: #FF2D19;         /* 价格、满减标签、免配送费 */
+  --wm-search-score-high: #FC5D3D;        /* 评分 ≥ 4 */
+  --wm-search-score-mid: #FC5D3D;         /* 评分统一颜色 */
+  --wm-search-rec-bg: #FFF8F0;            /* 推荐理由高亮条背景 */
+  --wm-search-rec-text: #FF5500;          /* 推荐理由文字 */
+  --wm-search-spu-img-placeholder: #E8E8E8; /* 商品图容器占位背景 */
+  --wm-search-spu-label-bg: #FF4A26;     /* 商品图标签背景（点评推荐/神券价） */
+  --wm-search-bg-chip: #F7F7F7;          /* 筛选Chip/准时宝/支持自取等中性标签底色 */
+  --wm-search-bg-discount: #FFF1F0;      /* 满减/折扣标签背景 */
+  --wm-search-bg-store: #F0FFF4;         /* 堂食店标签背景 */
+  --wm-search-bg-empty: #F5F5F5;         /* 空状态页面背景 */
+  --wm-search-bg-label: #FAFAFA;         /* 商品图角标白底 */
+  --wm-search-bg-btn-primary: #FFCD00;   /* 空状态主操作按钮底色 */
+  --wm-search-text-label: #8E3C12;       /* 商品图角标棕色文字 */
+  --wm-search-text-empty: #333333;       /* 空状态提示文字 */
+  --wm-search-text-footer: #C2C2C2;      /* 列表底部"已显示全部"文字 */
+  --wm-search-color-store: #007C22;      /* 堂食店标签绿色文字 */
+  --wm-search-color-reserve: #0A77F5;    /* 支持预订蓝色 */
+  --wm-search-color-self-delivery: #888888; /* 商家自配标签文字 */
+  --wm-search-color-border-subtle: rgba(0,0,0,0.06); /* 分割线/描边透明黑 */
+  --wm-search-color-border-weak: #DDDDDD;    /* 自配送标签边框 */
+  --wm-search-color-border-mt: #FFE2BC;      /* 美团快送标签边框 */
+  --wm-search-color-divider: #CCCCCC;        /* 基础信息行竖分隔线 */
+  --wm-search-coupon-from: #FE2B58;      /* 神券渐变起始色（品红）*/
+  --wm-search-coupon-to: #FF7A00;        /* 神券渐变结束色（橙）*/
+  --wm-search-sk-base: #EBEBEB;          /* 骨架屏基础色 */
+  --wm-search-sk-shine: #D6D6D6;         /* 骨架屏扫光高亮色 */
+  --wm-search-text-weak: #999999;        /* 空状态副文案等弱色文字 */
+  --wm-search-empty-illus-ring: #DCDCDC; /* 空状态插图外圆描边 */
+  --wm-search-empty-illus-fill: #EFEFEF; /* 空状态插图内圆填充 */
+  --wm-search-empty-illus-icon: #BEBEBE; /* 空状态插图问号/搜索图标色 */
+  --wm-search-empty-tag-bg: #EEEEEE;     /* 推荐搜索词 tag 背景 */
+  --wm-search-empty-tag-text: #555555;   /* 推荐搜索词 tag 文字 */
+
+  /* 尺寸 */
+  --wm-search-logo-size: 53px;            /* 商家 Logo 尺寸 */
+  --wm-search-spu-size: 80px;             /* 商品图尺寸 */
+  --wm-search-brand-icon-size: 40px;      /* 品牌图标尺寸 */
+  --wm-search-tab-indicator-h: 4px;       /* Tab 指示条高度 */
+  --wm-search-chip-h: 26px;              /* 筛选 Chip 高度 */
+  --wm-search-card-gap: 6px;              /* 商家卡片之间间距 */
+
+  /* 圆角 */
+  --wm-search-radius-card: 12px;          /* 商家卡片圆角 */
+  --wm-search-radius-logo: 8px;           /* Logo 圆角 */
+  --wm-search-radius-spu: 6px;            /* 商品图圆角 */
+  --wm-search-radius-chip: 6px;           /* Chip 圆角 */
+  --wm-search-radius-search-box: 15px;    /* 搜索框圆角 */
+  --wm-search-radius-tag: 4px;            /* 动态标签圆角 */
+}
