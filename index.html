@@ -2,8 +2,6 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>电话点餐 · 中间页方案对比</title>
     <style>
@@ -108,7 +106,7 @@
           button.setAttribute("aria-pressed", String(active));
         });
         variantStatus.textContent = `当前使用方案 ${variant}`;
-        flowFrame.src = `./flow-home.html?variant=${variant}&r=${Date.now()}`;
+        flowFrame.src = `./flow-home.html?variant=${variant}`;
       }
 
       variantButtons.forEach(button => {

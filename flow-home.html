@@ -2,8 +2,6 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>美团外卖 · 熟店电话点餐</title>
     <style>
@@ -115,7 +113,7 @@
       entryHitTarget.href = middlePage;
 
       // Prevent an embedded page restored from browser history from showing an old prototype build.
-      demoFrame.src = `${previewPath}&r=${Date.now()}`;
+      demoFrame.src = previewPath;
 
       window.addEventListener("message", (event) => {
         if (event.origin !== window.location.origin) return;
