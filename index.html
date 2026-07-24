@@ -12,17 +12,20 @@
         place-items: center;
         min-height: 100vh;
         min-height: 100dvh;
-        padding-top: 48px;
+        padding-top: 82px;
         overflow: hidden;
         color: #222;
-        background: #f2f3f5;
+        background: #f5f5f5;
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
       }
       .flow-stage {
         position: relative;
-        width: min(375px, 100vw, calc((100dvh - 48px) * 750 / 1624));
+        width: min(375px, 100vw, calc((100dvh - 82px) * 750 / 1624));
         aspect-ratio: 750 / 1624;
         overflow: hidden;
+        border: 0;
+        outline: 0;
+        box-shadow: none;
         background: #f5f5f5;
       }
       .flow-frame {
@@ -37,7 +40,11 @@
         top: 8px;
         left: 50%;
         z-index: 10;
-        width: 152px;
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        align-items: center;
+        gap: 3px;
+        width: 218px;
         padding: 3px;
         border: 1px solid #e2e2e2;
         border-radius: 7px;
@@ -45,9 +52,19 @@
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
         transform: translateX(-50%);
       }
-      .variant-console h1,
       .variant-console p,
       .variant-status { display: none; }
+      .variant-console h1 {
+        margin: 0;
+        color: #555;
+        font-size: 13px;
+        line-height: 30px;
+        font-weight: 600;
+        text-align: center;
+      }
+      .variant-console h1:nth-of-type(2) {
+        grid-column: 1;
+      }
       .variant-segmented {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -82,38 +99,61 @@
     <main class="flow-stage" aria-label="电话点餐完整链路预览">
       <iframe class="flow-frame" id="flowFrame" title="电话点餐完整链路" allow="autoplay"></iframe>
     </main>
-    <aside class="variant-console" aria-label="中间页方案切换">
-      <h1>中间页方案</h1>
+    <aside class="variant-console" aria-label="入口与中间页方案切换">
+      <h1>入口</h1>
       <p>切换后从外卖首页重新体验</p>
+      <div class="variant-segmented" role="group" aria-label="选择入口方案">
+        <button class="variant-button" type="button" data-entry-variant="A">方案 A</button>
+        <button class="variant-button" type="button" data-entry-variant="B">方案 B</button>
+      </div>
+      <h1>中间页</h1>
       <div class="variant-segmented" role="group" aria-label="选择中间页方案">
-        <button class="variant-button" type="button" data-variant="C">方案 C</button>
-        <button class="variant-button" type="button" data-variant="D">方案 D</button>
+        <button class="variant-button" type="button" data-middle-variant="C" data-label="A">方案 A</button>
+        <button class="variant-button" type="button" data-middle-variant="D" data-label="B">方案 B</button>
       </div>
       <span class="variant-status" id="variantStatus"></span>
     </aside>
     <script>
       const flowFrame = document.getElementById("flowFrame");
       const variantStatus = document.getElementById("variantStatus");
-      const variantButtons = [...document.querySelectorAll("[data-variant]")];
-      let activeVariant = sessionStorage.getItem("phoneOrder:middleVariant") === "D" ? "D" : "C";
+      const entryButtons = [...document.querySelectorAll("[data-entry-variant]")];
+      const middleButtons = [...document.querySelectorAll("[data-middle-variant]")];
+      let activeEntryVariant = sessionStorage.getItem("phoneOrder:entryVariant") === "B" ? "B" : "A";
+      let activeMiddleVariant = sessionStorage.getItem("phoneOrder:middleVariant") === "D" ? "D" : "C";
 
-      function loadVariant(variant) {
-        activeVariant = variant;
-        sessionStorage.setItem("phoneOrder:middleVariant", variant);
-        variantButtons.forEach(button => {
-          const active = button.dataset.variant === variant;
+      function renderVariantControls() {
+        entryButtons.forEach(button => {
+          const active = button.dataset.entryVariant === activeEntryVariant;
           button.classList.toggle("active", active);
           button.setAttribute("aria-pressed", String(active));
         });
-        variantStatus.textContent = `当前使用方案 ${variant}`;
-        flowFrame.src = `./flow-home.html?variant=${variant}`;
+        middleButtons.forEach(button => {
+          const active = button.dataset.middleVariant === activeMiddleVariant;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        const activeMiddleButton = middleButtons.find(button => button.dataset.middleVariant === activeMiddleVariant);
+        variantStatus.textContent = `入口方案 ${activeEntryVariant}，中间页方案 ${activeMiddleButton?.dataset.label || "A"}`;
+        flowFrame.src = `./flow-home.html?entry=${activeEntryVariant}&variant=${activeMiddleVariant}&v=full-chain-audit-1`;
       }
 
-      variantButtons.forEach(button => {
-        button.addEventListener("click", () => loadVariant(button.dataset.variant));
+      entryButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          activeEntryVariant = button.dataset.entryVariant;
+          sessionStorage.setItem("phoneOrder:entryVariant", activeEntryVariant);
+          renderVariantControls();
+        });
       });
 
-      loadVariant(activeVariant);
+      middleButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          activeMiddleVariant = button.dataset.middleVariant;
+          sessionStorage.setItem("phoneOrder:middleVariant", activeMiddleVariant);
+          renderVariantControls();
+        });
+      });
+
+      renderVariantControls();
     </script>
   </body>
 </html>

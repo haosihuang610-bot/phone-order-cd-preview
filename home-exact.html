@@ -33,14 +33,76 @@
         -webkit-user-drag: none;
       }
 
+      .entry-b-patch {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: none;
+        width: 750px;
+        height: 1624px;
+        object-fit: fill;
+        clip-path: inset(455px 0 1071px 0);
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .home-reference.entry-b .entry-b-patch {
+        display: block;
+      }
+
+      .entry-b-lower {
+        position: absolute;
+        top: 569px;
+        left: 0;
+        z-index: 1;
+        display: none;
+        width: 750px;
+        height: 1055px;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .entry-b-lower img {
+        position: absolute;
+        top: -604px;
+        left: 0;
+        display: block;
+        width: 750px;
+        height: 1658px;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .home-reference.entry-b .entry-b-lower {
+        display: block;
+      }
+
+      .home-reference.entry-b::after {
+        position: absolute;
+        top: 553px;
+        left: 0;
+        z-index: 2;
+        width: 750px;
+        height: 16px;
+        background: #f5f5f5;
+        content: "";
+        pointer-events: none;
+      }
+
       .phone-order-entry {
         position: absolute;
-        left: 558px;
-        top: 487px;
-        width: 158px;
-        height: 64px;
-        border-radius: 32px;
+        left: 19px;
+        top: 463px;
+        z-index: 3;
+        width: 712px;
+        height: 112px;
+        border-radius: 24px;
         -webkit-tap-highlight-color: transparent;
+      }
+
+      .home-reference.entry-b .phone-order-entry {
+        height: 90px;
       }
 
       .sr-only {
@@ -57,17 +119,40 @@
     </style>
   </head>
   <body>
-    <main class="home-reference" aria-label="美团外卖首页">
+    <main class="home-reference" id="homeReference" aria-label="美团外卖首页">
       <img
         class="home-reference-image"
-        src="./assets/home/images/home-exact-reference.png"
+        id="homeReferenceImage"
+        src="./assets/home/images/home-exact-reference-v2.png"
         width="750"
         height="1624"
         alt="美团外卖首页"
       />
-      <a class="phone-order-entry" href="./phone-order.html" aria-label="去打电话">
+      <img
+        class="entry-b-patch"
+        src="./assets/home/images/home-exact-reference-entry-b.png"
+        width="750"
+        height="1624"
+        alt=""
+        aria-hidden="true"
+      />
+      <span class="entry-b-lower" aria-hidden="true">
+        <img
+          src="./assets/home/images/home-exact-reference-v2.png"
+          width="750"
+          height="1658"
+          alt=""
+        />
+      </span>
+      <a class="phone-order-entry" href="./phone-order.html" aria-label="熟店电话点餐，去打电话">
         <span class="sr-only">去打电话</span>
       </a>
     </main>
+    <script>
+      const entryVariant = new URLSearchParams(location.search).get("entry") === "B" ? "B" : "A";
+      if (entryVariant === "B") {
+        document.getElementById("homeReference").classList.add("entry-b");
+      }
+    </script>
   </body>
 </html>

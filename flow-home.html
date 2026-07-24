@@ -55,12 +55,12 @@
 
       .entry-hit-target {
         position: absolute;
-        left: 74.4%;
-        top: 29.99%;
+        left: 2.54%;
+        top: 28.52%;
         z-index: 4;
-        width: 21.07%;
-        height: 3.94%;
-        border-radius: 999px;
+        width: 94.92%;
+        height: var(--entry-hit-height, 6.9%);
+        border-radius: 24px;
         background: transparent;
       }
 
@@ -107,10 +107,16 @@
       const phone = document.querySelector(".phone");
       const demoFrame = document.getElementById("demoFrame");
       const entryHitTarget = document.getElementById("entryHitTarget");
-      const previewPath = "./home-exact.html?v=reference-20260723-1";
+      const entryVariant = new URLSearchParams(location.search).get("entry") === "B" ? "B" : "A";
+      const previewPath = `./home-exact.html?entry=${entryVariant}&v=reference-20260723-3`;
       const variant = new URLSearchParams(location.search).get("variant") === "D" ? "D" : "C";
-      const middlePage = variant === "D" ? "./phone-order-d.html" : "./phone-order-c.html";
+      const middlePage = variant === "D"
+        ? "./phone-order-d.html?v=full-chain-audit-1"
+        : "./phone-order-c.html?v=full-chain-audit-1";
       entryHitTarget.href = middlePage;
+      if (entryVariant === "B") {
+        entryHitTarget.style.setProperty("--entry-hit-height", "5.6%");
+      }
 
       // Prevent an embedded page restored from browser history from showing an old prototype build.
       demoFrame.src = previewPath;

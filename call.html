@@ -346,36 +346,28 @@
       }
 
       .commerce-area.products-mode {
-        padding: 0;
-        border-radius: 0;
-        background: transparent;
-        row-gap: 14px;
+        width: 718px;
+        padding: 16px 28px 22px;
+        border-radius: 28px;
+        background: #FFFFFF;
+        row-gap: 0;
       }
 
       .commerce-area.products-mode .merchant-header {
-        width: 718px;
-        min-height: 136px;
-        padding: 16px 28px;
+        width: 662px;
+        min-height: 120px;
+        padding: 0 0 16px;
         border: 0;
-        border-radius: 28px;
-        background: #FFFFFF;
+        border-bottom: 1px solid #EEEEEE;
+        border-radius: 0;
+        background: transparent;
       }
 
       .commerce-area.products-mode .product-row {
-        width: 718px;
-        padding: 20px 28px 22px;
-        border-radius: 28px;
-        background: #FFFFFF;
-      }
-
-      .commerce-area.products-mode .product-row::before {
-        content: "今日推荐";
-        display: block;
-        margin-bottom: 2px;
-        color: var(--text-main);
-        font-size: 28px;
-        line-height: 40px;
-        font-weight: 500;
+        width: 662px;
+        padding: 14px 0 0;
+        border-radius: 0;
+        background: transparent;
       }
 
       .merchant-header {
@@ -2463,7 +2455,10 @@
       }
 
       .hangup-receiver-icon {
-        transform: rotate(135deg);
+        display: block;
+        width: 40px;
+        height: 20px;
+        object-fit: contain;
       }
 
       .action-label,
@@ -2520,7 +2515,7 @@
       </div>
       <div class="key-row" id="callControlRow" aria-label="通话操作">
         <button class="key-button hangup-key" type="button" id="hangupBtn" aria-label="挂断" title="挂断" onclick="goBack()">
-          <svg class="control-icon hangup-receiver-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.84.56 2.8.69A2 2 0 0 1 22 16.92z"></path></svg>
+          <img class="hangup-receiver-icon" src="./assets/call/icons/hangup-receiver-solid.png" alt="" aria-hidden="true" />
           <span class="action-label">挂断</span>
         </button>
         <button class="key-button" type="button" id="refreshBtn" aria-label="换一批" title="换一批" onclick="changeBatch()">
@@ -2687,9 +2682,11 @@
           const dishes = JSON.parse(params.get("dishes") || "[]");
           return dishes.map((item, index) => {
             const reason = item.reason || "店内人气菜";
-            const extraDecision = /回头客|推荐/.test(reason)
-              ? (index % 2 ? "口味温和" : "近期热销")
-              : (index === 0 ? "近期回购率高" : `${30 + index * 12}+回头客推荐`);
+            const extraDecision = index === 0
+              ? "买过5次"
+              : /回头客|推荐/.test(reason)
+                ? (index % 2 ? "口味温和" : "近期热销")
+                : (index === 0 ? "近期回购率高" : `${30 + index * 12}+回头客推荐`);
             return {
               name: item.name,
               cardInfoMode: "spec",
